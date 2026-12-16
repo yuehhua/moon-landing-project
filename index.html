@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>線性代數登月計劃</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#060914;--panel:#0e1526;--line:#24304e;--ink:#eef2ff;--muted:#8d9ab9;--gold:#f2c46d;--red:#d8524f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:-1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{min-height:92svh;display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
+.kicker{color:var(--gold);letter-spacing:.28em;font-size:12px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.15;margin:.2em 0 .35em;letter-spacing:.04em}
+.premise{font-size:clamp(17px,2vw,21px);color:#cdd6ee;max-width:34em}
+.count{display:inline-flex;align-items:baseline;gap:12px;margin-top:26px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:#0e1526cc}
+.count b{font-size:40px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.count span{color:var(--muted);font-size:14px}
+.course{color:var(--muted);font-size:13px;margin-top:22px}
+.moon{width:min(100%,420px);justify-self:center}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+section{padding:72px 0}
+h2{font-size:clamp(25px,3.4vw,36px);margin:0 0 8px;letter-spacing:.05em}
+.lead{color:var(--muted);max-width:42em;margin:0 0 30px}
+.photo{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:760px}
+.photo figure{margin:0}
+.photo figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+.photo canvas{width:100%;aspect-ratio:1;display:block;border:1px solid var(--line);border-radius:12px;image-rendering:pixelated;background:#02040a}
+#src{cursor:crosshair;touch-action:none}
+.meter{display:flex;gap:16px;align-items:center;margin-top:18px}
+.meter b{color:var(--gold);font-variant-numeric:tabular-nums}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 20px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+#full{color:var(--gold);min-height:3.6em;margin-top:8px;max-width:760px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.how i{font-size:38px;font-style:normal}
+.how h3{margin:8px 0 2px;font-size:21px}
+.how small{color:var(--gold)}
+.how p{margin:8px 0 0;color:#bac5e2;font-size:15px}
+.progress{display:flex;align-items:center;gap:14px;margin-bottom:8px;color:var(--muted);font-size:14px}
+.bar{flex:1;max-width:320px;height:6px;border-radius:9px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold))}
+.act{margin-top:34px}
+.act h3{font-size:16px;color:var(--gold);letter-spacing:.2em;font-weight:500;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.wk{position:relative;text-align:left;border-radius:16px;padding:14px;min-height:150px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s}
+.wk:hover{transform:translateY(-3px)}
+.wk .n{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.wk .i{font-size:36px;line-height:1.25}
+.wk .p{font-weight:600;line-height:1.35}
+.wk .m{font-size:12px;color:var(--gold);line-height:1.4;margin-top:auto}
+.wk.locked{background:#0a0f1dcc;border-style:dashed}
+.wk.locked .i{color:#33415f;font-weight:700}
+.wk.locked .p{color:var(--muted);font-weight:400;font-size:14px}
+.wk.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.wk.open{border-color:#4b5f91;box-shadow:0 0 24px #3457b522}
+dialog{color:var(--ink);background:var(--panel);border:1px solid #4b5f91;border-radius:22px;padding:28px;width:min(92vw,460px)}
+dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
+dialog .i{font-size:64px;line-height:1.1}
+dialog h4{margin:10px 0 0;font-size:28px}
+dialog .en,dialog dt{color:var(--muted);font-size:13px}
+dialog dt{margin-top:18px}
+dialog dd{margin:2px 0 0;font-size:19px}
+dialog form{text-align:right;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--muted);text-align:center;font-size:14px}
+@media (max-width:760px){
+  header{grid-template-columns:1fr;min-height:0;padding-top:48px;gap:8px}
+  .moon{width:70%;order:-1}
+  .how{grid-template-columns:1fr}
+  .photo{gap:12px}
+  section{padding:48px 0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<canvas id="stars"></canvas>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker" data-t="kicker"></div>
+      <h1 data-t="title"></h1>
+      <p class="premise" data-t="premise"></p>
+      <div class="count"><span data-t="countdown_label"></span><b id="days"></b><span id="unit"></span></div>
+      <div class="course" data-t="course"></div>
+    </div>
+    <svg class="moon" viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="g" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f4f1e6"/><stop offset=".6" stop-color="#b9bccb"/><stop offset="1" stop-color="#4a5169"/></radialGradient>
+        <radialGradient id="h"><stop offset=".55" stop-color="#8aa2ff" stop-opacity=".22"/><stop offset="1" stop-color="#8aa2ff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="198" fill="url(#h)"/>
+      <circle cx="200" cy="200" r="130" fill="url(#g)"/>
+      <g fill="#7f869d" opacity=".35"><circle cx="150" cy="160" r="26"/><circle cx="248" cy="140" r="15"/><circle cx="238" cy="255" r="33"/><circle cx="135" cy="262" r="13"/><circle cx="292" cy="205" r="10"/></g>
+      <ellipse cx="200" cy="200" rx="182" ry="66" fill="none" stroke="#f2c46d" stroke-opacity=".4" stroke-dasharray="2 7" transform="rotate(-18 200 200)"/>
+      <g><g transform="rotate(90) scale(.75)">
+        <path d="M-9 20V-12Q-9-32 0-42Q9-32 9-12V20Z" fill="#eef2ff"/><path d="M-9 4-22 26-9 20ZM9 4 22 26 9 20Z" fill="#d8524f"/>
+        <circle cy="-12" r="5" fill="#3457b5"/><path d="M-6 22 0 46 6 22Z" fill="#f2c46d"/></g>
+        <animateMotion dur="18s" repeatCount="indefinite" rotate="auto" path="M26.9 256.2A182 66 -18 1 1 373.1 143.8A182 66 -18 1 1 26.9 256.2"/>
+      </g>
+    </svg>
+  </header>
+
+  <section>
+    <h2 data-t="photo.title"></h2>
+    <p class="lead" data-t="photo.lead"></p>
+    <div class="photo">
+      <figure><canvas id="src" width="512" height="512"></canvas><figcaption data-t="photo.left"></figcaption></figure>
+      <figure><canvas id="dst" width="512" height="512"></canvas><figcaption data-t="photo.right"></figcaption></figure>
+    </div>
+    <div class="meter"><span><span data-t="photo.remaining"></span> <b id="left"></b> <span data-t="photo.cells"></span></span><button id="reset" data-t="photo.reset"></button></div>
+    <p id="full" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2 data-t="how.title"></h2>
+    <div class="how" id="how"></div>
+  </section>
+
+  <section>
+    <h2 data-t="route.title"></h2>
+    <p class="lead" data-t="route.lead"></p>
+    <div class="progress"><span data-t="route.progress"></span><span class="bar"><i id="bar"></i></span><span id="prog"></span></div>
+    <div id="acts"></div>
+  </section>
+
+  <footer data-t="footer"></footer>
+</div>
+<dialog id="card"></dialog>
+
+<script>
+const D = {"title": "線性代數登月計劃", "premise": "你會站上月球拍下一張照片，但回地球的無線電太弱，傳不回去。我們要造一艘船到那裡，每週造一個零件。", "launch": "2027-06-15", "weeks": [{"n": 1, "date": "2/23", "milestone": null}, {"n": 2, "date": "3/2", "milestone": null}, {"n": 3, "date": "3/9", "milestone": null}, {"n": 4, "date": "3/16", "milestone": null}, {"n": 5, "date": "3/23", "milestone": null}, {"n": 6, "date": "3/30", "milestone": null}, {"n": 7, "date": "4/6", "milestone": null}, {"n": 8, "date": "4/13", "milestone": "期中考"}, {"n": 9, "date": "4/20", "milestone": null}, {"n": 10, "date": "4/27", "milestone": null}, {"n": 11, "date": "5/4", "milestone": "期末專題 checkpoint"}, {"n": 12, "date": "5/11", "milestone": null}, {"n": 13, "date": "5/18", "milestone": null}, {"n": 14, "date": "5/25", "milestone": null}, {"n": 15, "date": "6/1", "milestone": "校慶停課"}, {"n": 16, "date": "6/8", "milestone": "最後一堂課"}], "course": "臺北醫學大學 · 線性代數 · 2027 春", "kicker": "LINEAR ALGEBRA MOON MISSION", "countdown_label": "距離發射", "countdown_unit": "天", "countdown_done": "火箭已升空", "photo": {"title": "你的無線電只能傳 40 格", "lead": "你站在月球上拍下了這張照片。訊號太弱，整張有 256 格，你只能選 40 格傳回家。點選或拖曳你要傳的格子，看看家人會收到什麼。你會選哪些？", "left": "你拍到的", "right": "家人收到的", "remaining": "還能傳", "cells": "格", "reset": "重來", "full": "額度用完了。家人認得出來嗎？有沒有更聰明的傳法？把這個問題帶著，一整個學期。"}, "how": {"title": "登月需要三樣東西", "items": [{"icon": "🧰", "name": "道具", "is": "數學物件", "text": "每一週，你會拿到造船需要的一件道具。"}, {"icon": "📖", "name": "使用說明", "is": "特性與定理", "text": "有道具還不夠，你要知道它能做什麼、不能做什麼、為什麼。"}, {"icon": "🚀", "name": "火箭", "is": "期末專題", "text": "把學會的道具組合起來，造出你自己的火箭，出發。"}]}, "route": {"title": "飛行路線", "lead": "零件會一週一週解鎖。還沒走到的地方，先保密。", "locked": "尚未解鎖", "unlocks": "解鎖", "problem": "任務難題", "object": "對應的數學", "close": "關閉", "progress": "已解鎖零件"}, "acts": [{"name": "第一幕　造船", "weeks": [1, 2, 3, 4, 5, 6, 7]}, {"name": "檢定", "weeks": [8]}, {"name": "第二幕　飛行", "weeks": [9, 10, 11, 12]}, {"name": "第三幕　登月", "weeks": [13, 14, 15, 16]}], "footer": "發射日：2027 年 6 月 15 日"};
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+document.querySelectorAll('[data-t]').forEach(e => e.textContent = e.dataset.t.split('.').reduce((o, k) => o[k], D));
+
+// countdown, in whole days, Taipei time
+const days = Math.ceil((new Date(D.launch + 'T23:59:59+08:00') - Date.now()) / 864e5);
+$('#days').textContent = days > 0 ? days : '🚀';
+$('#unit').textContent = days > 0 ? D.countdown_unit : D.countdown_done;
+
+// three things
+D.how.items.forEach(x => {
+  const d = el('div'); d.append(el('i', '', x.icon), el('h3', '', x.name), el('small', '', '＝ ' + x.is), el('p', '', x.text));
+  $('#how').append(d);
+});
+
+// route
+const card = $('#card');
+function show(w) {
+  card.textContent = '';
+  card.append(el('div', 'i', w.icon), el('h4', '', w.part), el('div', 'en', `W${w.n} · ${w.date} · ${w.en}`));
+  const dl = el('dl');
+  if (w.problem) dl.append(el('dt', '', D.route.problem), el('dd', '', w.problem));
+  dl.append(el('dt', '', D.route.object), el('dd', '', w.object));
+  if (w.event || w.milestone) dl.append(el('dt', '', '★'), el('dd', '', w.event || w.milestone));
+  const f = el('form'); f.method = 'dialog'; f.append(el('button', '', D.route.close));
+  card.append(dl, f); card.showModal();
+}
+card.addEventListener('click', e => { if (e.target === card) card.close(); });
+D.acts.forEach(act => {
+  const a = el('div', 'act'), g = el('div', 'grid');
+  a.append(el('h3', '', act.name), g);
+  act.weeks.forEach(n => {
+    const w = D.weeks.find(x => x.n === n), open = 'part' in w;
+    const b = el('button', 'wk ' + (open ? 'open' : 'locked'));
+    b.append(el('span', 'n', `W${n} · ${w.date}`), el('span', 'i', open ? w.icon : '?'),
+             el('span', 'p', open ? w.part : `${D.route.locked}`));
+    if (w.milestone) b.append(el('span', 'm', '★ ' + w.milestone));
+    else if (!open) b.append(el('span', 'm', `🔒 ${w.date} ${D.route.unlocks}`));
+    b.onclick = open ? () => show(w) : () => { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); };
+    g.append(b);
+  });
+  $('#acts').append(a);
+});
+const got = D.weeks.filter(w => 'part' in w).length;
+$('#bar').style.width = 100 * got / D.weeks.length + '%';
+$('#prog').textContent = `${got} / ${D.weeks.length}`;
+
+// the photo: 16x16 pixels, send at most 40
+const ART = [
+'................',
+'..o.........o...',
+'.......####.....',
+'......#@@@@#....',
+'.....#@....@#...',
+'.....#@.##.@#...',
+'.....#@....@#...',
+'......#@@@@#....',
+'....########....',
+'...##.#++#.##...',
+'...#..#++#..#...',
+'......####......',
+'......#..#......',
+'.....##..##.....',
+'++++++++++++++++',
+'+++@++++++++@+++'];
+const C = {'.':'#05070f', 'o':'#f2c46d', '#':'#eef2ff', '@':'#6f8ee8', '+':'#8d93a6'};
+const N = 16, BUDGET = 40, S = 32, sent = new Set();
+const src = $('#src'), dst = $('#dst'), sx = src.getContext('2d'), dx = dst.getContext('2d');
+function draw() {
+  dx.fillStyle = '#02040a'; dx.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    sx.fillStyle = C[ART[y][x]]; sx.fillRect(x*S, y*S, S, S);
+    sx.strokeStyle = '#ffffff10'; sx.lineWidth = 1; sx.strokeRect(x*S, y*S, S, S);
+    dx.strokeStyle = '#ffffff0c'; dx.strokeRect(x*S, y*S, S, S);
+  }
+  sx.strokeStyle = '#d8524f'; sx.lineWidth = 4;
+  for (const k of sent) {
+    const x = k % N, y = k / N | 0;
+    sx.strokeRect(x*S+2, y*S+2, S-4, S-4);
+    dx.fillStyle = C[ART[y][x]]; dx.fillRect(x*S, y*S, S, S);
+  }
+  $('#left').textContent = BUDGET - sent.size;
+  $('#full').textContent = sent.size >= BUDGET ? D.photo.full : '';
+}
+let mode = null;
+function cell(e) {
+  const r = src.getBoundingClientRect();
+  const x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
+  return x >= 0 && x < N && y >= 0 && y < N ? y * N + x : null;
+}
+function paint(k) {
+  if (k == null) return;
+  if (mode === 'add' && sent.size < BUDGET) sent.add(k);
+  if (mode === 'del') sent.delete(k);
+  draw();
+}
+src.addEventListener('pointerdown', e => { const k = cell(e); mode = sent.has(k) ? 'del' : 'add'; src.setPointerCapture(e.pointerId); paint(k); });
+src.addEventListener('pointermove', e => { if (mode) paint(cell(e)); });
+['pointerup', 'pointercancel'].forEach(t => src.addEventListener(t, () => mode = null));
+$('#reset').onclick = () => { sent.clear(); draw(); };
+draw();
+
+// stars
+const sc = $('#stars'), cx = sc.getContext('2d');
+function sky() {
+  sc.width = innerWidth; sc.height = innerHeight;
+  let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < sc.width * sc.height / 5200; i++) {
+    cx.fillStyle = `rgba(210,222,255,${.15 + rnd() * .6})`;
+    cx.beginPath(); cx.arc(rnd() * sc.width, rnd() * sc.height, .4 + rnd() * 1.1, 0, 7); cx.fill();
+  }
+}
+sky(); addEventListener('resize', sky);
+</script>
+</html>
